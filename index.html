@@ -1143,12 +1143,28 @@
             panels.forEach(p => {
                 const panel = document.getElementById(`panel-${p}`);
                 panel.classList.add('hidden');
+                panel.style.position = '';
+                panel.style.top = '';
+                panel.style.left = '';
+                panel.style.transform = '';
+                panel.style.width = '';
+                panel.style.maxHeight = '';
+                panel.style.overflowY = '';
+                panel.style.borderRadius = '';
                 panel.classList.remove('fixed', 'inset-x-0', 'bottom-0', 'top-auto', 'z-50', 'max-h-[92vh]', 'overflow-y-auto', 'rounded-t-3xl', 'md:inset-auto', 'md:top-1/2', 'md:left-1/2', 'md:-translate-x-1/2', 'md:-translate-y-1/2', 'md:rounded-3xl', 'w-full', 'md:w-[min(92vw,64rem)]', 'shadow-2xl');
             });
 
             const panel = document.getElementById(`panel-${key}`);
             panel.classList.remove('hidden');
-            panel.classList.add('fixed', 'inset-x-0', 'bottom-0', 'top-auto', 'z-50', 'max-h-[92vh]', 'overflow-y-auto', 'rounded-t-3xl', 'md:inset-auto', 'md:top-1/2', 'md:left-1/2', 'md:-translate-x-1/2', 'md:-translate-y-1/2', 'md:rounded-3xl', 'w-full', 'md:w-[min(92vw,64rem)]', 'shadow-2xl');
+            panel.classList.add('z-50', 'shadow-2xl');
+            panel.style.position = 'fixed';
+            panel.style.top = '50%';
+            panel.style.left = '50%';
+            panel.style.transform = 'translate(-50%, -50%)';
+            panel.style.width = 'min(92vw, 64rem)';
+            panel.style.maxHeight = '92vh';
+            panel.style.overflowY = 'auto';
+            panel.style.borderRadius = '1.5rem';
         }
 
         function closeActivePanel() {
@@ -1160,6 +1176,14 @@
             panels.forEach(p => {
                 const panel = document.getElementById(`panel-${p}`);
                 panel.classList.add('hidden');
+                panel.style.position = '';
+                panel.style.top = '';
+                panel.style.left = '';
+                panel.style.transform = '';
+                panel.style.width = '';
+                panel.style.maxHeight = '';
+                panel.style.overflowY = '';
+                panel.style.borderRadius = '';
                 panel.classList.remove('fixed', 'inset-x-0', 'bottom-0', 'top-auto', 'z-50', 'max-h-[92vh]', 'overflow-y-auto', 'rounded-t-3xl', 'md:inset-auto', 'md:top-1/2', 'md:left-1/2', 'md:-translate-x-1/2', 'md:-translate-y-1/2', 'md:rounded-3xl', 'w-full', 'md:w-[min(92vw,64rem)]', 'shadow-2xl');
             });
             updateBadgeUI();
