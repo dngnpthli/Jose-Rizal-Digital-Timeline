@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Scholar's Desk: Dr. José Rizal Experience</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Vintage & Serif Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;700&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Pinyon+Script&family=Courier+Prime&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        parchment: {
+                            light: '#fdfbf7',
+                            base: '#f5edd6',
+                            dark: '#e3d4b2',
+                        },
+                        mahogany: {
+                            light: '#422517',
+                            base: '#2b140a',
+                            dark: '#1c0a04',
+                        },
+                        gold: {
+                            light: '#ecd197',
+                            base: '#d4af37',
+                            dark: '#aa8212',
+                        },
+                    },
+                    fontFamily: {
+                        cinzelDeco: ['"Cinzel Decorative"', 'serif'],
+                        cinzel: ['"Cinzel"', 'serif'],
+                        garamond: ['"EB Garamond"', 'serif'],
+                        handwritten: ['"Pinyon Script"', 'cursive'],
+                        typewriter: ['"Courier Prime"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1c0a04;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 4px;
+        }
+        
+        .desk-surface {
+            background: radial-gradient(circle at center, #351d11 0%, #150803 100%);
+            box-shadow: inset 0 0 100px rgba(0,0,0,0.8);
+        }
+
+        .ambient-glow {
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.15);
+        }
+
+        .candle-flicker {
+            animation: flicker 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: scale(1); opacity: 0.95; filter: blur(0px); }
+            20% { transform: scale(0.9) rotate(-1deg); opacity: 0.85; filter: blur(0.5px); }
+            40% { transform: scale(1.1) rotate(1deg); opacity: 1; filter: blur(0px); }
+            60% { transform: scale(0.95) rotate(-0.5deg); opacity: 0.9; filter: blur(0.2px); }
+            80% { transform: scale(1.05) rotate(0.5deg); opacity: 0.98; filter: blur(0px); }
+        }
+
+        /* Glowing interactive hotspot */
+        .hotspot-glow {
+            position: relative;
+        }
+        .hotspot-glow::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            border: 2px dashed #d4af37;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.3s ease;
+        }
+        .hotspot-glow:hover::after {
+            opacity: 0.7;
+            transform: scale(1.05);
+            animation: spin-dashed 12s linear infinite;
+        }
+
+        @keyframes spin-dashed {
+            100% { transform: rotate(360deg) scale(1.05); }
+        }
+
+        /* Custom animated scale balance */
+        .scale-pivot {
+            transform-origin: center center;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .pan-left, .pan-right {
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .paper-grain {
+            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)" opacity="0.04"/></svg>');
+        }
+    </style>
+</head>
+<body class="bg-mahogany-dark text-parchment-base font-garamond selection:bg-gold-base selection:text-mahogany-dark min-h-screen flex flex-col overflow-x-hidden select-none relative">
+
+    <script>
+        // Highly customized Audio Synthesizer using Web Audio API
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            try {
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                if (type === 'rustle') {
+                    // Generate paper flip rustle noise
+                    const bufferSize = audioCtx.sampleRate * 0.4;
+                    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                    const data = buffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        data[i] = Math.random() * 2 - 1;
+                    }
+                    const noise = audioCtx.createBufferSource();
+                    noise.buffer = buffer;
+
+                    const filter = audioCtx.createBiquadFilter();
+                    filter.type = 'bandpass';
+                    filter.frequency.setValueAtTime(800, audioCtx.currentTime);
+                    filter.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.35);
+
+                    const gain = audioCtx.createGain();
+                    gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.1, audioCtx.currentTime + 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.38);
+
+                    noise.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    noise.start();
+                } else if (type === 'seal') {
+                    // Crisp crunch of a cracking red wax seal
+                    const osc = audioCtx.createOscillator();
+                    const noiseGen = audioCtx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(60, audioCtx.currentTime + 0.1);
+
+                    const filter = audioCtx.createBiquadFilter();
+                    filter.type = 'peaking';
+                    filter.frequency.setValueAtTime(2000, audioCtx.currentTime);
+
+                    const gain = audioCtx.createGain();
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+
+                    osc.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.2);
+                } else if (type === 'quill') {
+                    // Scratching dry sound
+                    const bufferSize = audioCtx.sampleRate * 0.15;
+                    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                    const data = buffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        data[i] = Math.random() * 2 - 1;
+                    }
+                    const noise = audioCtx.createBufferSource();
+                    noise.buffer = buffer;
+
+                    const filter = audioCtx.createBiquadFilter();
+                    filter.type = 'highpass';
+                    filter.frequency.setValueAtTime(3000, audioCtx.currentTime);
+
+                    const gain = audioCtx.createGain();
+                    gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+
+                    noise.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    noise.start();
+                } else if (type === 'creak') {
+                    // Low creak of iron scale
+                    const osc = audioCtx.createOscillator();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(90, audioCtx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(80, audioCtx.currentTime + 0.4);
+
+                    const gain = audioCtx.createGain();
+                    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.5);
+                } else if (type === 'chime') {
+                    // Clean crystal reward bell
+                    const osc = audioCtx.createOscillator();
+                    const osc2 = audioCtx.createOscillator();
+                    osc.type = 'sine';
+                    osc2.type = 'sine';
+                    osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
+                    osc2.frequency.setValueAtTime(880, audioCtx.currentTime); // A5
+
+                    const gain = audioCtx.createGain();
+                    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.2);
+
+                    osc.connect(gain);
+                    osc2.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc2.start();
+                    osc.stop(audioCtx.currentTime + 1.5);
+                    osc2.stop(audioCtx.currentTime + 1.5);
+                }
+            } catch (e) {
+                console.warn("Web Audio API warning: ", e);
+            }
+        }
+    </script>
+
+    <!-- Immersion Top Ribbon / Progress & Sound Dashboard -->
+    <header class="w-full bg-mahogany-base/90 border-b border-gold-base/20 px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4 z-40 backdrop-blur-md">
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full border border-gold-base flex items-center justify-center bg-mahogany-dark text-gold-base font-cinzel text-lg font-bold shadow-md shadow-black/60">
+                JR
+            </div>
+            <div>
+                <h1 class="font-cinzelDeco text-lg md:text-xl tracking-widest text-gold-light">The Scholar's Desk</h1>
+                <p class="font-handwritten text-lg text-gold-base/80 leading-none">An Interactive Odyssey of Dr. José Rizal</p>
+            </div>
+        </div>
+
+        <!-- Patriot Quotient and Active Progression -->
+        <div class="flex flex-wrap items-center gap-6 bg-mahogany-dark/80 px-5 py-2.5 rounded-xl border border-gold-base/10 shadow-inner">
+            <div class="flex flex-col">
+                <span class="text-[10px] font-typewriter text-gold-base/60 uppercase tracking-widest">Patriot's Progress</span>
+                <div class="flex items-center gap-3">
+                    <div class="w-32 bg-mahogany-base h-2 rounded-full border border-gold-base/20 overflow-hidden">
+                        <div id="explorer-progress-bar" class="bg-gradient-to-r from-gold-dark to-gold-base h-full w-[12%] transition-all duration-500"></div>
+                    </div>
+                    <span id="explorer-percentage" class="font-typewriter text-xs text-gold-base font-bold">12%</span>
+                </div>
+            </div>
+
+            <div class="h-8 w-[1px] bg-gold-base/20 hidden sm:block"></div>
+
+            <div class="flex flex-col">
+                <span class="text-[10px] font-typewriter text-gold-base/60 uppercase tracking-widest">Active Rank</span>
+                <span id="explorer-rank" class="font-cinzel text-xs text-gold-light font-bold">Initiated Archivist</span>
+            </div>
+        </div>
+
+        <!-- Ambient Controls -->
+        <div class="flex items-center gap-3">
+            <button onclick="toggleAudioAtmosphere()" id="audio-toggle-btn" class="p-2.5 rounded-lg border border-gold-base/30 bg-mahogany-dark hover:bg-gold-base/10 transition-all flex items-center gap-2 text-xs font-cinzel text-gold-light" title="Toggle audio feedback">
+                <i class="fa-solid fa-volume-high"></i> <span class="hidden lg:inline">Audio Synthesizer On</span>
+            </button>
+            <button onclick="resetWorkspace()" class="p-2.5 rounded-lg border border-red-500/30 bg-mahogany-dark hover:bg-red-500/10 text-red-400 transition-all text-xs font-cinzel flex items-center gap-2" title="Reset all progress">
+                <i class="fa-solid fa-rotate-right"></i> <span class="hidden lg:inline">Reset Desk</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN IMMERSIVE VIEWPORT -->
+    <main class="flex-grow flex flex-col justify-center items-center relative overflow-hidden p-4 md:p-8">
+        
+        <!-- Background candle and glowing elements -->
+        <div class="absolute bottom-6 right-6 md:bottom-12 md:right-12 z-10 flex flex-col items-center pointer-events-none opacity-80 sm:opacity-100">
+            <!-- Flickering Candle Flame Canvas simulation -->
+            <div class="relative w-12 h-24 flex justify-center">
+                <!-- Flame -->
+                <div class="candle-flicker absolute top-0 w-4 h-8 bg-gradient-to-t from-red-500 via-yellow-400 to-white rounded-full filter blur-[1px] shadow-[0_0_20px_#e3d4b2]"></div>
+                <!-- Wick -->
+                <div class="absolute top-7 w-0.5 h-3 bg-black"></div>
+                <!-- Wax Candle Body -->
+                <div class="absolute top-9 w-6 h-16 bg-gradient-to-r from-parchment-dark via-parchment-base to-parchment-dark rounded-t-sm shadow-md"></div>
+            </div>
+            <span class="font-typewriter text-[9px] text-gold-base/40 mt-1 uppercase tracking-widest">Flickering Candle</span>
+        </div>
+
+        <!-- THE IMMERSIVE DESK (Default state) -->
+        <div id="desk-dashboard" class="w-full max-w-5xl bg-gradient-to-b from-mahogany-light/80 to-mahogany-base rounded-3xl p-8 md:p-12 border-2 border-gold-base/30 shadow-2xl relative select-none z-20 overflow-hidden">
+            <!-- Wood grain simulation -->
+            <div class="absolute inset-0 opacity-10 bg-gradient-to-tr from-black via-transparent to-black pointer-events-none"></div>
+            
+            <div class="text-center mb-8">
+                <h2 class="font-cinzel text-2xl md:text-3xl text-gold-light tracking-widest uppercase">The Sovereign's Desk</h2>
+                <p class="font-garamond text-lg text-parchment-base/70 max-w-2xl mx-auto italic mt-1">
+                    Click on any glowing item resting on Dr. José Rizal's study table below to unlock a chapter of his destiny.
+                </p>
+                <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-gold-base to-transparent mx-auto mt-3"></div>
+                <div class="mt-6 mx-auto max-w-3xl rounded-2xl border border-gold-base/20 bg-black/20 p-4 text-left shadow-inner">
+                    <div class="flex items-center justify-between gap-3 flex-wrap mb-3">
+                        <h3 class="font-cinzel text-sm uppercase tracking-[0.25em] text-gold-light">Chronological Snapshot</h3>
+                        <span class="text-[10px] font-typewriter uppercase tracking-[0.35em] text-gold-base/70">1861–1896</span>
+                    </div>
+                    <div class="grid gap-2 text-sm text-parchment-base/90 sm:grid-cols-2">
+                        <p><strong>1861</strong> — Birth in Calamba, Laguna.</p>
+                        <p><strong>1872</strong> — Early loss of family and awakening to injustice.</p>
+                        <p><strong>1882–1887</strong> — Study and reform in Europe.</p>
+                        <p><strong>1892–1896</strong> — Exile in Dapitan and final martyrdom.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Virtual Tabletop Grid of Objects -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-6 md:gap-4 justify-items-center items-stretch mt-8 text-center relative">
+                
+                <!-- Object 1: Wax Sealed Envelope -->
+                <button onclick="openDeskItem('intro')" class="lg:col-span-3 flex flex-col items-center justify-between p-4 rounded-2xl bg-black/20 hover:bg-black/40 border border-gold-base/10 hover:border-gold-base/50 transition-all duration-300 w-full hotspot-glow">
+                    <div class="w-16 h-16 rounded-full bg-red-800/20 border border-red-500/30 flex items-center justify-center text-red-500 text-3xl mb-3 shadow-inner">
+                        <i class="fa-solid fa-envelope-open-text animate-pulse"></i>
+                    </div>
+                    <span class="font-cinzel text-xs text-gold-light tracking-wide font-bold">I. Sealed Prologue</span>
+                    <p class="text-[11px] text-parchment-base/50 mt-1 font-typewriter">Home & Intro</p>
+                    <span id="badge-intro" class="mt-2 text-[9px] px-2 py-0.5 rounded bg-amber-900/40 text-amber-300 border border-amber-600/30">Locked</span>
+                </button>
+
+                <!-- Object 2: Microscope/Ophthalmic Scale -->
+                <button onclick="openDeskItem('biological')" class="lg:col-span-3 flex flex-col items-center justify-between p-4 rounded-2xl bg-black/20 hover:bg-black/40 border border-gold-base/10 hover:border-gold-base/50 transition-all duration-300 w-full hotspot-glow">
+                    <div class="w-16 h-16 rounded-full bg-blue-900/20 border border-blue-500/30 flex items-center justify-center text-blue-400 text-3xl mb-3 shadow-inner">
+                        <i class="fa-solid fa-stethoscope"></i>
+                    </div>
+                    <span class="font-cinzel text-xs text-gold-light tracking-wide font-bold">II. Hereditary Traits</span>
+                    <p class="text-[11px] text-parchment-base/50 mt-1 font-typewriter">Biological Factors</p>
+                    <span id="badge-biological" class="mt-2 text-[9px] px-2 py-0.5 rounded bg-amber-900/40 text-amber-300 border border-amber-600/30">Locked</span>
+                </button>
+
+                <!-- Object 3: Steamship Catalyst Dial -->
+                <button onclick="openDeskItem('environmental')" class="lg:col-span-3 flex flex-col items-center justify-between p-4 rounded-2xl bg-black/20 hover:bg-black/40 border border-gold-base/10 hover:border-gold-base/50 transition-all duration-300 w-full hotspot-glow">
+                    <div class="w-16 h-16 rounded-full bg-orange-900/20 border border-orange-500/30 flex items-center justify-center text-orange-400 text-3xl mb-3 shadow-inner">
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </div>
+                    <span class="font-cinzel text-xs text-gold-light tracking-wide font-bold">III. Catalyst Matrix</span>
+                    <p class="text-[11px] text-parchment-base/50 mt-1 font-typewriter">Environmental Factors</p>
+                    <span id="badge-environmental" class="mt-2 text-[9px] px-2 py-0.5 rounded bg-amber-900/40 text-amber-300 border border-amber-600/30">Locked</span>
+                </button>
+
+                <!-- Row 2 -->
+                <!-- Object 4: Chronological Compass Astrolabe -->
+                <button onclick="openDeskItem('timeline')" class="lg:col-span-3 flex flex-col items-center justify-between p-4 rounded-2xl bg-black/20 hover:bg-black/40 border border-gold-base/10 hover:border-gold-base/50 transition-all duration-300 w-full hotspot-glow">
+                    <div class="w-16 h-16 rounded-full bg-emerald-900/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-3xl mb-3 shadow-inner">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <span class="font-cinzel text-xs text-gold-light tracking-wide font-bold">IV. Astrolabe Matrix</span>
+                    <p class="text-[11px] text-parchment-base/50 mt-1 font-typewriter">Timeline of Rizal's Life</p>
+                    <span id="badge-timeline" class="mt-2 text-[9px] px-2 py-0.5 rounded bg-amber-900/40 text-amber-300 border border-amber-600/30">Locked</span>
+                </button>
+
+                <!-- Object 5: Vintage Travel Trunk -->
+                <button onclick="openDeskItem('experiences')" class="lg:col-span-3 flex flex-col items-center justify-between p-4 rounded-2xl bg-black/20 hover:bg-black/40 border border-gold-base/10 hover:border-gold-base/50 transition-all duration-300 w-full hotspot-glow">
+                    <div class="w-16 h-16 rounded-full bg-purple-900/20 border border-purple-500/30 flex items-center justify-center text-purple-400 text-3xl mb-3 shadow-inner">
+                        <i class="fa-solid fa-suitcase"></i>
+                    </div>
+                    <span class="font-cinzel text-xs text-gold-light tracking-wide font-bold">V. Travel Trunk</span>
+                    <p class="text-[11px] text-parchment-base/50 mt-1 font-typewriter">Life Experiences</p>
+                    <span id="badge-experiences" class="mt-2 text-[9px] px-2 py-0.5 rounded bg-amber-900/40 text-amber-300 border border-amber-600/30">Locked</span>
+                </button>
+
+                <!-- Object 6: Brass Balance Scale -->
+                <button onclick="openDeskItem('character')" class="lg:col-span-3 flex flex-col items-center justify-between p-4 rounded-2xl bg-black/20 hover:bg-black/40 border border-gold-base/10 hover:border-gold-base/50 transition-all duration-300 w-full hotspot-glow">
+                    <div class="w-16 h-16 rounded-full bg-yellow-900/20 border border-yellow-500/30 flex items-center justify-center text-yellow-500 text-3xl mb-3 shadow-inner">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <span class="font-cinzel text-xs text-gold-light tracking-wide font-bold">VI. Scales of Fate</span>
+                    <p class="text-[11px] text-parchment-base/50 mt-1 font-typewriter">Character Analysis</p>
+                    <span id="badge-character" class="mt-2 text-[9px] px-2 py-0.5 rounded bg-amber-900/40 text-amber-300 border border-amber-600/30">Locked</span>
+                </button>
+
+                <!-- Row 3 -->
+                <!-- Object 7: Censor document blotter -->
+                <button onclick="openDeskItem('pitfalls')" class="lg:col-span-3 flex flex-col items-center justify-between p-4 rounded-2xl bg-black/20 hover:bg-black/40 border border-gold-base/10 hover:border-gold-base/50 transition-all duration-300 w-full hotspot-glow">
+                    <div class="w-16 h-16 rounded-full bg-pink-900/20 border border-pink-500/30 flex items-center justify-center text-pink-400 text-3xl mb-3 shadow-inner">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                    </div>
+                    <span class="font-cinzel text-xs text-gold-light tracking-wide font-bold">VII. Under Ban</span>
+                    <p class="text-[11px] text-parchment-base/50 mt-1 font-typewriter">Pitfalls and Heroism</p>
+                    <span id="badge-pitfalls" class="mt-2 text-[9px] px-2 py-0.5 rounded bg-amber-900/40 text-amber-300 border border-amber-600/30">Locked</span>
+                </button>
+
+                <!-- Object 8: Imperial Gold Seal Certificate -->
+                <button onclick="openDeskItem('conclusion')" class="lg:col-span-3 flex flex-col items-center justify-between p-4 rounded-2xl bg-black/20 hover:bg-black/40 border border-gold-base/10 hover:border-gold-base/50 transition-all duration-300 w-full hotspot-glow">
+                    <div class="w-16 h-16 rounded-full bg-gold-base/10 border border-gold-base/30 flex items-center justify-center text-gold-base text-3xl mb-3 shadow-inner">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <span class="font-cinzel text-xs text-gold-light tracking-wide font-bold">VIII. The Sacred Oath</span>
+                    <p class="text-[11px] text-parchment-base/50 mt-1 font-typewriter">Conclusion</p>
+                    <span id="badge-conclusion" class="mt-2 text-[9px] px-2 py-0.5 rounded bg-amber-900/40 text-amber-300 border border-amber-600/30">Locked</span>
+                </button>
+
+                <!-- Object 9: Scholar's Library Ledger -->
+                <button onclick="openDeskItem('references')" class="lg:col-span-3 flex flex-col items-center justify-between p-4 rounded-2xl bg-black/20 hover:bg-black/40 border border-gold-base/10 hover:border-gold-base/50 transition-all duration-300 w-full hotspot-glow">
+                    <div class="w-16 h-16 rounded-full bg-teal-900/20 border border-teal-500/30 flex items-center justify-center text-teal-400 text-3xl mb-3 shadow-inner">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <span class="font-cinzel text-xs text-gold-light tracking-wide font-bold">IX. Archival References</span>
+                    <p class="text-[11px] text-parchment-base/50 mt-1 font-typewriter">Ledger & Sources</p>
+                    <span id="badge-references" class="mt-2 text-[9px] px-2 py-0.5 rounded bg-amber-900/40 text-amber-300 border border-amber-600/30">Locked</span>
+                </button>
+
+            </div>
+        </div>
+
+        <!-- INTERACTIVE WORKSPACE CONTAINERS (Initially hidden) -->
+        
+        <!-- MODULE I: HOME & INTRO (Wax Seal breaking activity) -->
+        <div id="panel-intro" class="hidden w-full max-w-4xl bg-parchment-base text-mahogany-dark rounded-3xl border border-gold-base/50 shadow-2xl p-6 md:p-10 relative paper-grain">
+            <div id="wax-seal-container" class="flex flex-col items-center justify-center py-12">
+                <p class="font-cinzel text-sm tracking-widest text-gold-dark font-bold uppercase mb-4">Official Document No. 1861-1896</p>
+                <h3 class="font-cinzel text-2xl md:text-3xl font-bold mb-8 text-center text-mahogany-base">Break the Wax Seal to Open the Dossier</h3>
+                
+                <!-- Physical Interactive Red Wax Seal -->
+                <div onclick="crackWaxSeal()" class="w-40 h-40 bg-red-800 rounded-full flex flex-col items-center justify-center border-4 border-red-950 shadow-lg cursor-pointer hover:scale-105 active:scale-95 transition-all relative select-none">
+                    <div class="absolute inset-2 border border-dashed border-red-300/30 rounded-full"></div>
+                    <span class="font-cinzel text-white text-3xl font-bold tracking-widest">RIZAL</span>
+                    <span class="font-handwritten text-xl text-gold-light mt-1">Jose</span>
+                    <i id="wax-crack-icon" class="fa-solid fa-lock text-red-300/70 text-lg mt-3 animate-bounce"></i>
+                </div>
+                <p class="text-xs font-typewriter text-mahogany-light/60 mt-6 italic">Click directly on the red seal to fracture the adhesive stamp.</p>
+            </div>
+
+            <!-- Content revealed once wax seal is cracked -->
+            <div id="intro-revealed-content" class="hidden space-y-6">
+                <div class="flex items-center justify-between border-b border-gold-base/30 pb-4">
+                    <div>
+                        <span class="font-handwritten text-3xl text-gold-dark">En Honor del Héroe Nacional</span>
+                        <h2 class="font-cinzel text-3xl text-mahogany-base font-bold">The Malayan Prologue</h2>
+                    </div>
+                    <button onclick="closeActivePanel()" class="w-10 h-10 rounded-full border border-gold-base/30 hover:bg-gold-base/20 transition-all flex items-center justify-center text-lg"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-5 flex flex-col items-center">
+                        <div class="relative p-2 border border-gold-base rounded-2xl bg-parchment-dark shadow-md max-w-[240px] w-full">
+                            <div class="w-full h-72 overflow-hidden flex justify-center items-center rounded-xl bg-mahogany-dark relative group">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Jose_rizal_01.jpg" alt="Dr. José Rizal" class="w-full h-full object-cover object-top filter sepia-[0.35] contrast-[1.05]" onerror="this.onerror=null; this.src='https://placehold.co/440x599/2c1b11/d4b77d?text=Dr.+Jose+Rizal';">
+                            </div>
+                        </div>
+                        <p class="font-typewriter text-[10px] text-mahogany-light/60 mt-3 text-center leading-none">Studio Portrait of José Protasio Rizal (circa 1890)</p>
+                    </div>
+
+                    <div class="md:col-span-7 space-y-4">
+                        <h3 class="font-cinzel text-lg text-gold-dark font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-feather-pointed"></i> The Vanguard of Filipino Liberty
+                        </h3>
+                        <p class="text-lg leading-relaxed text-justify">
+                            <strong>Dr. José Rizal</strong> is venerated as the premier national hero of the Philippines. Far from an ordinary soldier or standard insurgent, Rizal was a quiet, sharp-minded intellectual who revolutionized a colonized populace through his razor-sharp pen, immense scholarship, and medical wizardry.
+                        </p>
+                        <p class="text-lg leading-relaxed text-justify">
+                            Rizal's destiny was shaped by a tapestry of circumstances. Born to an affluent, highly educated family in Calamba, Laguna, his worldview was expanded by rigorous academic journeys across prestigious European capitals, dynamic travels around the world, and extensive interactions with progressive liberal reformists. This interactive workspace dissects the biological, environmental, and spiritual forces that forged his heroism.
+                        </p>
+                        <p class="text-lg leading-relaxed text-justify border-l-4 border-gold-base pl-4 text-mahogany-base/90">
+                            <strong>Thesis:</strong> Rizal's character was formed by inherited traits, family upbringing, formal education, colonial oppression, and life-changing experiences abroad and in exile—each one shaping his courage, discipline, and national idealism.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-gold-base/10 border-l-4 border-gold-base rounded-r-lg">
+                    <h4 class="font-cinzel text-xs font-bold text-gold-dark">Scholastic Foundation Tip</h4>
+                    <p class="text-xs text-mahogany-light mt-1 font-garamond">
+                        Pursuant to Republic Act No. 1425 (The Rizal Law), we study his life, works, and writings to foster deep patriotism, moral character, and civic discipline among the new generation.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE II: BIOLOGICAL FACTORS (Lens slider focus activity) -->
+        <div id="panel-biological" class="hidden w-full max-w-4xl bg-parchment-base text-mahogany-dark rounded-3xl border border-gold-base/50 shadow-2xl p-6 md:p-10 relative paper-grain">
+            <div class="flex items-center justify-between border-b border-gold-base/30 pb-4 mb-6">
+                <div>
+                    <span class="font-handwritten text-3xl text-gold-dark">Heredity & Optical Duty</span>
+                    <h2 class="font-cinzel text-3xl text-mahogany-base font-bold">Biological Matrix</h2>
+                </div>
+                <button onclick="closeActivePanel()" class="w-10 h-10 rounded-full border border-gold-base/30 hover:bg-gold-base/20 transition-all flex items-center justify-center text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- Focus cataracts mini game -->
+            <div class="bg-parchment-dark/60 p-6 rounded-2xl border border-gold-base/20 mb-6 text-center">
+                <h3 class="font-cinzel text-sm font-bold tracking-widest text-gold-dark mb-2 uppercase">Interactive Exercise: Restore his Mother's Eyesight</h3>
+                <p class="text-sm text-mahogany-light/80 mb-6">Drag the adjustment lens slider below to realign and focus the optical microscope to help Rizal surgically resolve his mother's blinding cataracts.</p>
+                
+                <!-- Eye focus viewport simulator -->
+                <div class="relative w-72 h-44 border-4 border-gold-base bg-black/85 mx-auto rounded-xl flex items-center justify-center overflow-hidden mb-6 shadow-inner">
+                    <!-- Blur filter dynamic on SVG eye text -->
+                    <div id="ophthalmic-eye" class="text-center font-typewriter text-gold-light tracking-widest text-lg filter blur-[15px] transition-all duration-300">
+                        <i class="fa-regular fa-eye text-4xl block mb-2"></i>
+                        VISION CLARITY
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-transparent via-gold-base/5 to-transparent pointer-events-none"></div>
+                </div>
+
+                <div class="max-w-md mx-auto flex items-center gap-4">
+                    <i class="fa-solid fa-magnifying-glass text-gold-dark"></i>
+                    <input type="range" id="optical-focus-slider" min="0" max="100" value="0" oninput="adjustLensFocus(this.value)" class="w-full accent-gold-dark cursor-pointer h-2 bg-mahogany-base/15 rounded-lg border-none">
+                    <i class="fa-solid fa-microscope text-gold-dark"></i>
+                </div>
+                <span id="focus-percentage" class="text-xs font-typewriter text-gold-dark mt-2 block font-bold">LENS MISALIGNED (0%)</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
+                <div class="p-6 bg-parchment-dark/40 rounded-xl border border-gold-base/20">
+                    <h3 class="font-cinzel text-md text-gold-dark font-bold mb-3"><i class="fa-solid fa-dna mr-2"></i> Hereditary Mental Brilliance</h3>
+                    <p class="text-md leading-relaxed text-justify">
+                        Rizal inherited an outstanding intellect, intense memory retention, and absolute love for languages from both parents. By age three, his mother, Teodora Alonso, taught him the alphabet, setting an intellectual benchmark. He was an atypical child who preferred reading, analyzing nature, and modeling clay figures over idle play.
+                    </p>
+                </div>
+                <div class="p-6 bg-parchment-dark/40 rounded-xl border border-gold-base/20">
+                    <h3 class="font-cinzel text-md text-gold-dark font-bold mb-3"><i class="fa-solid fa-heart-pulse mr-2"></i> Physical Frailty & Eyesight</h3>
+                    <p class="text-md leading-relaxed text-justify">
+                        Born physically delicate, Rizal countered his physical shortcomings by undergoing rigorous workouts, gymnastics, fencing, and horseback riding. His early sight constraints and his mother's progressing blindness inspired him to pursue medicine and specialize in ophthalmology, successfully performing complex eye operations on her.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE III: ENVIRONMENTAL FACTORS (Nationalism gauge activity) -->
+        <div id="panel-environmental" class="hidden w-full max-w-4xl bg-parchment-base text-mahogany-dark rounded-3xl border border-gold-base/50 shadow-2xl p-6 md:p-10 relative paper-grain">
+            <div class="flex items-center justify-between border-b border-gold-base/30 pb-4 mb-6">
+                <div>
+                    <span class="font-handwritten text-3xl text-gold-dark">The Crucible of Environment</span>
+                    <h2 class="font-cinzel text-3xl text-mahogany-base font-bold">Catalyst Forces</h2>
+                </div>
+                <button onclick="closeActivePanel()" class="w-10 h-10 rounded-full border border-gold-base/30 hover:bg-gold-base/20 transition-all flex items-center justify-center text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- Catalyst Dial Game -->
+            <div class="p-6 bg-parchment-dark/50 rounded-2xl border border-gold-base/20 mb-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div class="md:col-span-4 text-center border-b md:border-b-0 md:border-r border-gold-base/20 pb-6 md:pb-0 md:pr-6">
+                    <h4 class="font-cinzel text-xs font-bold text-gold-dark tracking-widest uppercase mb-4">Nationalism Forge</h4>
+                    <div class="relative w-36 h-36 mx-auto bg-mahogany-dark rounded-full flex flex-col items-center justify-center border-4 border-gold-base/60 shadow-lg">
+                        <div class="absolute inset-2 border border-dashed border-gold-base/20 rounded-full animate-spin-slow"></div>
+                        <span id="nationalism-level" class="font-cinzel text-3xl font-bold text-gold-base">0%</span>
+                        <span class="font-typewriter text-[9px] text-parchment-base/60 uppercase tracking-widest mt-1">Intensity</span>
+                    </div>
+                </div>
+
+                <div class="md:col-span-8 space-y-4">
+                    <h3 class="font-cinzel text-sm font-bold tracking-wide text-gold-dark uppercase">Interactive Balance: Forge His Nationalist Consciousness</h3>
+                    <p class="text-xs text-mahogany-light/80">Adjust the environmental factors that affected young José. Bring all elements up to full power to forge his ultimate patriotic fire.</p>
+                    
+                    <!-- Factor Slider 1 -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs font-typewriter">
+                            <span>1. FAMILY COMFORT & LIBRARY</span>
+                            <span id="label-factor-family" class="font-bold">0%</span>
+                        </div>
+                        <input type="range" id="slider-factor-family" min="0" max="100" value="0" oninput="adjustEnvironmentalFactor('family', this.value)" class="w-full h-2 bg-mahogany-base/20 rounded-lg cursor-pointer accent-orange-600">
+                    </div>
+
+                    <!-- Factor Slider 2 -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs font-typewriter">
+                            <span>2. COLONIAL OPPRESSION (GOMBURZA)</span>
+                            <span id="label-factor-oppression" class="font-bold">0%</span>
+                        </div>
+                        <input type="range" id="slider-factor-oppression" min="0" max="100" value="0" oninput="adjustEnvironmentalFactor('oppression', this.value)" class="w-full h-2 bg-mahogany-base/20 rounded-lg cursor-pointer accent-red-600">
+                    </div>
+
+                    <!-- Factor Slider 3 -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs font-typewriter">
+                            <span>3. SCHOLASTIC ACADEMIC EXCELLENCE</span>
+                            <span id="label-factor-academic" class="font-bold">0%</span>
+                        </div>
+                        <input type="range" id="slider-factor-academic" min="0" max="100" value="0" oninput="adjustEnvironmentalFactor('academic', this.value)" class="w-full h-2 bg-mahogany-base/20 rounded-lg cursor-pointer accent-blue-600">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Factual information detailing factors -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="p-5 border border-gold-base/30 rounded-xl bg-mahogany-base/5">
+                    <div class="w-10 h-10 rounded-lg bg-gold-base/10 flex items-center justify-center text-gold-dark mb-3 text-lg font-bold">1</div>
+                    <h3 class="font-cinzel text-xs font-bold mb-1">Mercado Agrarian Legacy</h3>
+                    <p class="text-sm leading-relaxed text-justify text-mahogany-light/90">
+                        Born to wealthy tenant-farmers in Calamba, Laguna. Economic stability shielded his early life, providing access to a grand library of over 1,000 classic books, allowing uninterrupted, advanced self-instruction.
+                    </p>
+                </div>
+
+                <div class="p-5 border border-gold-base/30 rounded-xl bg-mahogany-base/5">
+                    <div class="w-10 h-10 rounded-lg bg-gold-base/10 flex items-center justify-center text-gold-dark mb-3 text-lg font-bold">2</div>
+                    <h3 class="font-cinzel text-xs font-bold mb-1">Academic Crucubles</h3>
+                    <p class="text-sm leading-relaxed text-justify text-mahogany-light/90">
+                        His educational pathways at Ateneo Municipal (Jesuits) and University of Santo Tomas (Dominicans) molded his critical faculties, scientific rigor, logical thinking, and deep humanist philosophies.
+                    </p>
+                </div>
+
+                <div class="p-5 border border-gold-base/30 rounded-xl bg-mahogany-base/5">
+                    <div class="w-10 h-10 rounded-lg bg-gold-base/10 flex items-center justify-center text-gold-dark mb-3 text-lg font-bold">3</div>
+                    <h3 class="font-cinzel text-xs font-bold mb-1">Spanish Malfeasance</h3>
+                    <p class="text-sm leading-relaxed text-justify text-mahogany-light/90">
+                        The public, unjust trial and execution of the GOMBURZA priests in 1872 combined with the brutal colonial abuse of his beloved mother destroyed any blind faith in the Spanish Empire, initiating his absolute path of reform.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE IV: TIMELINE OF RIZAL'S LIFE (Astrolabe Navigator Activity) -->
+        <div id="panel-timeline" class="hidden w-full max-w-4xl bg-parchment-base text-mahogany-dark rounded-3xl border border-gold-base/50 shadow-2xl p-6 md:p-10 relative paper-grain">
+            <div class="flex items-center justify-between border-b border-gold-base/30 pb-4 mb-6">
+                <div>
+                    <span class="font-handwritten text-3xl text-gold-dark">The Astrolabe of Destiny</span>
+                    <h2 class="font-cinzel text-3xl text-mahogany-base font-bold">Chronology Navigator</h2>
+                </div>
+                <button onclick="closeActivePanel()" class="w-10 h-10 rounded-full border border-gold-base/30 hover:bg-gold-base/20 transition-all flex items-center justify-center text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <p class="text-sm text-center text-mahogany-light/80 mb-6">
+                Interact with the historical chronometer below. Click on any dynamic year node on the timeline thread to project that historical chapter.
+            </p>
+
+            <!-- Navigation interactive ribbon -->
+            <div class="relative py-4 flex items-center justify-between gap-2 overflow-x-auto border-y border-gold-base/30 mb-8 px-4 bg-parchment-dark/40 rounded-xl">
+                <!-- Buttons with years -->
+                <button onclick="setTimelineYear(1861)" id="timeline-node-1861" class="px-3.5 py-1.5 rounded-full border border-gold-base text-xs font-cinzel font-bold bg-gold-base/20 transition-all">1861</button>
+                <button onclick="setTimelineYear(1872)" id="timeline-node-1872" class="px-3.5 py-1.5 rounded-full border border-gold-base/30 text-xs font-cinzel transition-all">1872</button>
+                <button onclick="setTimelineYear(1877)" id="timeline-node-1877" class="px-3.5 py-1.5 rounded-full border border-gold-base/30 text-xs font-cinzel transition-all">1877</button>
+                <button onclick="setTimelineYear(1882)" id="timeline-node-1882" class="px-3.5 py-1.5 rounded-full border border-gold-base/30 text-xs font-cinzel transition-all">1882</button>
+                <button onclick="setTimelineYear(1887)" id="timeline-node-1887" class="px-3.5 py-1.5 rounded-full border border-gold-base/30 text-xs font-cinzel transition-all">1887</button>
+                <button onclick="setTimelineYear(1891)" id="timeline-node-1891" class="px-3.5 py-1.5 rounded-full border border-gold-base/30 text-xs font-cinzel transition-all">1891</button>
+                <button onclick="setTimelineYear(1892)" id="timeline-node-1892" class="px-3.5 py-1.5 rounded-full border border-gold-base/30 text-xs font-cinzel transition-all">1892</button>
+                <button onclick="setTimelineYear(1896)" id="timeline-node-1896" class="px-3.5 py-1.5 rounded-full border border-gold-base/30 text-xs font-cinzel transition-all">1896</button>
+            </div>
+
+            <!-- Dynamic slide projecting active event details -->
+            <div id="timeline-card-content" class="min-h-[180px] p-6 bg-parchment-dark/50 border border-gold-base/30 rounded-2xl flex flex-col justify-center text-center transition-all duration-300">
+                <!-- Content injected dynamically -->
+                <span class="font-cinzel text-3xl font-bold text-gold-dark mb-1">1861</span>
+                <h3 class="font-cinzel text-lg font-bold text-mahogany-base mb-3">Rizal was Born in Calamba</h3>
+                <p class="text-md leading-relaxed text-mahogany-light max-w-2xl mx-auto">
+                    José Protasio Rizal Mercado y Alonso Realonda was born on June 19 in Calamba, Laguna, to Francisco Mercado and Teodora Alonso.
+                </p>
+            </div>
+        </div>
+
+        <!-- MODULE V: LIFE EXPERIENCES (Travel Trunk Exploration Activity) -->
+        <div id="panel-experiences" class="hidden w-full max-w-4xl bg-parchment-base text-mahogany-dark rounded-3xl border border-gold-base/50 shadow-2xl p-6 md:p-10 relative paper-grain">
+            <div class="flex items-center justify-between border-b border-gold-base/30 pb-4 mb-6">
+                <div>
+                    <span class="font-handwritten text-3xl text-gold-dark">The Traveler's Artifacts</span>
+                    <h2 class="font-cinzel text-3xl text-mahogany-base font-bold">Virtual Travel Trunk</h2>
+                </div>
+                <button onclick="closeActivePanel()" class="w-10 h-10 rounded-full border border-gold-base/30 hover:bg-gold-base/20 transition-all flex items-center justify-center text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <p class="text-sm text-center text-mahogany-light/80 mb-8">
+                Click on the items packed inside Dr. Rizal's travel suitcase to inspect the physical relics that defined his life chapters.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+                <!-- Drawer 1: Passport (Abroad) -->
+                <button onclick="openTrunkItem('abroad')" id="trunk-btn-abroad" class="p-6 rounded-2xl bg-parchment-dark/40 border border-gold-base/30 hover:border-gold-base text-center transition-all duration-300 flex flex-col justify-between items-center group">
+                    <div class="w-14 h-14 rounded-full bg-gold-base/10 group-hover:bg-gold-base/20 flex items-center justify-center text-gold-dark text-2xl mb-4 transition-colors">
+                        <i class="fa-solid fa-passport"></i>
+                    </div>
+                    <span class="font-cinzel text-sm font-bold tracking-wide text-mahogany-base">1. Transnational Passport</span>
+                    <p class="text-xs text-mahogany-light/70 mt-2">Explore his foreign studies, writings, and liberal alignment abroad.</p>
+                    <span class="mt-4 text-[10px] uppercase font-typewriter text-gold-dark font-bold hover:underline">Inspect Object &rarr;</span>
+                </button>
+
+                <!-- Drawer 2: Blueprint (Dapitan) -->
+                <button onclick="openTrunkItem('dapitan')" id="trunk-btn-dapitan" class="p-6 rounded-2xl bg-parchment-dark/40 border border-gold-base/30 hover:border-gold-base text-center transition-all duration-300 flex flex-col justify-between items-center group">
+                    <div class="w-14 h-14 rounded-full bg-gold-base/10 group-hover:bg-gold-base/20 flex items-center justify-center text-gold-dark text-2xl mb-4 transition-colors">
+                        <i class="fa-solid fa-compass-drafting"></i>
+                    </div>
+                    <span class="font-cinzel text-sm font-bold tracking-wide text-mahogany-base">2. Dapitan Blueprints</span>
+                    <p class="text-xs text-mahogany-light/70 mt-2">See his agricultural projects, teaching systems, and optical clinic in exile.</p>
+                    <span class="mt-4 text-[10px] uppercase font-typewriter text-gold-dark font-bold hover:underline">Inspect Object &rarr;</span>
+                </button>
+
+                <!-- Drawer 3: Handcuffs (Martyrdom) -->
+                <button onclick="openTrunkItem('execution')" id="trunk-btn-execution" class="p-6 rounded-2xl bg-parchment-dark/40 border border-gold-base/30 hover:border-gold-base text-center transition-all duration-300 flex flex-col justify-between items-center group">
+                    <div class="w-14 h-14 rounded-full bg-gold-base/10 group-hover:bg-gold-base/20 flex items-center justify-center text-gold-dark text-2xl mb-4 transition-colors">
+                        <i class="fa-solid fa-link"></i>
+                    </div>
+                    <span class="font-cinzel text-sm font-bold tracking-wide text-mahogany-base">3. Iron Shackles</span>
+                    <p class="text-xs text-mahogany-light/70 mt-2">Dreaded final sacrifice, mock trial, and tragic execution at Bagumbayan.</p>
+                    <span class="mt-4 text-[10px] uppercase font-typewriter text-gold-dark font-bold hover:underline">Inspect Object &rarr;</span>
+                </button>
+            </div>
+
+            <!-- Detailed reveal dynamic panel -->
+            <div id="trunk-inspection-panel" class="mt-8 p-6 bg-parchment-dark/70 rounded-2xl border border-gold-base/20 min-h-[160px] flex items-center justify-center text-center">
+                <span class="text-sm font-typewriter text-mahogany-light/50 italic">Pick an item from the trunk to read historical journals and photographs.</span>
+            </div>
+        </div>
+
+        <!-- MODULE VI: CHARACTER ANALYSIS (Animated Balancing Scales Activity) -->
+        <div id="panel-character" class="hidden w-full max-w-4xl bg-parchment-base text-mahogany-dark rounded-3xl border border-gold-base/50 shadow-2xl p-6 md:p-10 relative paper-grain">
+            <div class="flex items-center justify-between border-b border-gold-base/30 pb-4 mb-6">
+                <div>
+                    <span class="font-handwritten text-3xl text-gold-dark">Evaluating the Hero</span>
+                    <h2 class="font-cinzel text-3xl text-mahogany-base font-bold">The Scales of Fate</h2>
+                </div>
+                <button onclick="closeActivePanel()" class="w-10 h-10 rounded-full border border-gold-base/30 hover:bg-gold-base/20 transition-all flex items-center justify-center text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <p class="text-sm text-center text-mahogany-light/80 mb-6">
+                A hero is not born perfect. Click the weights to place virtues (left) and vulnerabilities (right) onto the physical balance. See how they balance his profound character.
+            </p>
+
+            <!-- Physical scale visualization -->
+            <div class="relative w-full max-w-md mx-auto h-56 flex flex-col items-center justify-end bg-parchment-dark/40 rounded-2xl p-4 border border-gold-base/20 mb-6">
+                <!-- Balance Scale Stand -->
+                <div class="absolute bottom-4 w-4 h-40 bg-mahogany-base rounded-md"></div>
+                <div class="absolute bottom-4 w-28 h-2 bg-mahogany-base rounded-md"></div>
+                
+                <!-- Crossbar Beam that turns -->
+                <div id="scale-beam" class="scale-pivot absolute top-16 w-64 h-2 bg-gold-dark rounded-full flex justify-between items-center px-1">
+                    <!-- Left connection thread -->
+                    <div class="w-0.5 h-16 bg-gold-dark/60 absolute left-2 top-2"></div>
+                    <!-- Right connection thread -->
+                    <div class="w-0.5 h-16 bg-gold-dark/60 absolute right-2 top-2"></div>
+                </div>
+
+                <!-- Left Hanging Pan -->
+                <div id="scale-pan-left" class="pan-left absolute top-[138px] left-12 w-16 h-4 bg-gold-dark/40 border border-gold-dark rounded-b-xl flex flex-col justify-center items-center">
+                    <span id="left-pan-count" class="text-[9px] font-typewriter font-bold text-mahogany-dark">0 Virtues</span>
+                </div>
+
+                <!-- Right Hanging Pan -->
+                <div id="scale-pan-right" class="pan-right absolute top-[138px] right-12 w-16 h-4 bg-gold-dark/40 border border-gold-dark rounded-b-xl flex flex-col justify-center items-center">
+                    <span id="right-pan-count" class="text-[9px] font-typewriter font-bold text-mahogany-dark">0 Trait</span>
+                </div>
+
+                <div class="absolute top-2 left-4 text-xs font-typewriter text-gold-dark font-bold">VIRTUES</div>
+                <div class="absolute top-2 right-4 text-xs font-typewriter text-gold-dark font-bold">VULNERABILITIES</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Virtues Loaders -->
+                <div class="p-4 bg-emerald-50/20 border border-emerald-500/20 rounded-xl space-y-2">
+                    <span class="text-xs font-typewriter text-emerald-800 font-bold block">Load Patriotic Virtues:</span>
+                    <button onclick="toggleScaleWeight('left', 'polymath')" id="weight-polymath" class="w-full text-left text-xs p-2 rounded bg-white hover:bg-emerald-500/10 border border-emerald-500/30 flex justify-between items-center">
+                        <span>Sovereign Intellect (22 languages, polymath)</span>
+                        <i class="fa-solid fa-plus text-emerald-600"></i>
+                    </button>
+                    <button onclick="toggleScaleWeight('left', 'bravery')" id="weight-bravery" class="w-full text-left text-xs p-2 rounded bg-white hover:bg-emerald-500/10 border border-emerald-500/30 flex justify-between items-center">
+                        <span>Incorruptible Bravery (Voluntary returns)</span>
+                        <i class="fa-solid fa-plus text-emerald-600"></i>
+                    </button>
+                    <button onclick="toggleScaleWeight('left', 'reformist')" id="weight-reformist" class="w-full text-left text-xs p-2 rounded bg-white hover:bg-emerald-500/10 border border-emerald-500/30 flex justify-between items-center">
+                        <span>Peaceful Reformist (Education & Rights)</span>
+                        <i class="fa-solid fa-plus text-emerald-600"></i>
+                    </button>
+                </div>
+
+                <!-- Vulnerabilities Loaders -->
+                <div class="p-4 bg-rose-50/20 border border-rose-500/20 rounded-xl space-y-2">
+                    <span class="text-xs font-typewriter text-rose-800 font-bold block">Load Human Limitations:</span>
+                    <button onclick="toggleScaleWeight('right', 'anguish')" id="weight-anguish" class="w-full text-left text-xs p-2 rounded bg-white hover:bg-rose-500/10 border border-rose-500/30 flex justify-between items-center">
+                        <span>Severe Emotional Anguish (Family torment)</span>
+                        <i class="fa-solid fa-plus text-rose-600"></i>
+                    </button>
+                    <button onclick="toggleScaleWeight('right', 'hesitation')" id="weight-hesitation" class="w-full text-left text-xs p-2 rounded bg-white hover:bg-rose-500/10 border border-rose-500/30 flex justify-between items-center">
+                        <span>Moments of Hesitation (Uprising concerns)</span>
+                        <i class="fa-solid fa-plus text-rose-600"></i>
+                    </button>
+                    <button onclick="toggleScaleWeight('right', 'clashes')" id="weight-clashes" class="w-full text-left text-xs p-2 rounded bg-white hover:bg-rose-500/10 border border-rose-500/30 flex justify-between items-center">
+                        <span>Organizational Ego Clashes (with Marcelo)</span>
+                        <i class="fa-solid fa-plus text-rose-600"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE VII: PITFALLS & HEROISM (Interactive Censor Eraser Brush Activity) -->
+        <div id="panel-pitfalls" class="hidden w-full max-w-4xl bg-parchment-base text-mahogany-dark rounded-3xl border border-gold-base/50 shadow-2xl p-6 md:p-10 relative paper-grain">
+            <div class="flex items-center justify-between border-b border-gold-base/30 pb-4 mb-6">
+                <div>
+                    <span class="font-handwritten text-3xl text-gold-dark">Sovereign Manuscripts</span>
+                    <h2 class="font-cinzel text-3xl text-mahogany-base font-bold">Defeating Censorship</h2>
+                </div>
+                <button onclick="closeActivePanel()" class="w-10 h-10 rounded-full border border-gold-base/30 hover:bg-gold-base/20 transition-all flex items-center justify-center text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- Censorship erasure simulator -->
+            <div class="bg-parchment-dark/70 p-6 rounded-2xl border border-gold-base/20 mb-6 text-center">
+                <h3 class="font-cinzel text-sm font-bold tracking-widest text-gold-dark mb-2 uppercase">Interactive Mission: Unveil the Underground Texts</h3>
+                <p class="text-sm text-mahogany-light/80 mb-6">The colonial Spanish censors have blanketed Rizal's manuscripts with dark tape. Click on the censored blocks to scratch away the ban and read the secrets.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Block 1 -->
+                    <div class="relative bg-white border border-gold-base/40 p-4 rounded-xl shadow-inner min-h-[110px] flex items-center justify-center">
+                        <p class="text-sm text-justify font-serif text-mahogany-base">
+                            Rizal used Dapitan exile as a golden platform. He established public school grids, taught free language lessons, built clean gravity-fed waterways, and treated cataracts without charging a single centavo.
+                        </p>
+                        <div onclick="eraseCensor(this)" class="absolute inset-0 bg-neutral-900 border border-neutral-950 flex flex-col items-center justify-center rounded-xl cursor-pointer hover:bg-neutral-800 transition-colors">
+                            <span class="font-typewriter text-xs text-red-500 uppercase tracking-widest font-bold"><i class="fa-solid fa-eye-slash mr-1"></i> Banned by State Censors</span>
+                            <span class="text-[9px] text-white/50 mt-1">Click to Burn Block</span>
+                        </div>
+                    </div>
+
+                    <!-- Block 2 -->
+                    <div class="relative bg-white border border-gold-base/40 p-4 rounded-xl shadow-inner min-h-[110px] flex items-center justify-center">
+                        <p class="text-sm text-justify font-serif text-mahogany-base">
+                            His forbidden novels (Noli & Fili) were smuggled into the archipelago within heavy merchant packages, forging a uniform national community where no country had previously existed.
+                        </p>
+                        <div onclick="eraseCensor(this)" class="absolute inset-0 bg-neutral-900 border border-neutral-950 flex flex-col items-center justify-center rounded-xl cursor-pointer hover:bg-neutral-800 transition-colors">
+                            <span class="font-typewriter text-xs text-red-500 uppercase tracking-widest font-bold"><i class="fa-solid fa-eye-slash mr-1"></i> Banned by State Censors</span>
+                            <span class="text-[9px] text-white/50 mt-1">Click to Burn Block</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="font-cinzel text-md text-gold-dark font-bold"><i class="fa-solid fa-shield-halved mr-2"></i> The Crucible Forging Heroism</h3>
+                <p class="text-md leading-relaxed text-justify">
+                    Rizal's life pathway was defined by heavy obstacles: state surveillance, systematic censorship, immediate deportation, and political exclusion. Instead of dampening his voice, these challenges transformed him into a timeless catalyst. His final sentence at Bagumbayan field terminated his physical form but forever shattered the moral legitimacy of the Spanish empire in Asia.
+                </p>
+            </div>
+        </div>
+
+        <!-- MODULE VIII: THE SACRED OATH (Quill Canvas Signature Activity) -->
+        <div id="panel-conclusion" class="hidden w-full max-w-4xl bg-parchment-base text-mahogany-dark rounded-3xl border border-gold-base/50 shadow-2xl p-6 md:p-10 relative paper-grain">
+            <div class="flex items-center justify-between border-b border-gold-base/30 pb-4 mb-6">
+                <div>
+                    <span class="font-handwritten text-3xl text-gold-dark">Everlasting Legacy</span>
+                    <h2 class="font-cinzel text-3xl text-mahogany-base font-bold">The Oath of Patriotism</h2>
+                </div>
+                <button onclick="closeActivePanel()" class="w-10 h-10 rounded-full border border-gold-base/30 hover:bg-gold-base/20 transition-all flex items-center justify-center text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="max-w-2xl mx-auto text-center space-y-6">
+                <p class="text-lg italic leading-relaxed text-mahogany-base font-serif">
+                    "José Rizal did not become a hero because he died. He became a hero because of how he chose to live—for scholarship, community reform, and absolute honor."
+                </p>
+
+                <!-- Interactive canvas guest signature pad -->
+                <div class="p-6 bg-parchment-dark/70 rounded-2xl border-2 border-dashed border-gold-base max-w-md mx-auto">
+                    <span class="font-cinzel text-xs font-bold text-gold-dark tracking-widest uppercase block mb-3">Sign Your Signature with the Virtual Quill</span>
+                    
+                    <div class="bg-white border border-gold-base/50 rounded-xl overflow-hidden relative shadow-inner">
+                        <canvas id="signature-pad" width="380" height="150" class="w-full h-36 block cursor-crosshair"></canvas>
+                        <div class="absolute bottom-1 right-2 flex gap-2">
+                            <button onclick="clearSignature()" class="px-2 py-0.5 bg-neutral-100 hover:bg-neutral-200 text-[10px] font-typewriter rounded transition-colors text-neutral-600">Clear Canvas</button>
+                            <button onclick="saveAndStampSignature()" class="px-2 py-0.5 bg-gold-base text-white hover:bg-gold-dark text-[10px] font-typewriter rounded transition-colors">Apply Seal</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Dynamic Stamp Result -->
+                    <div id="stamp-indicator" class="hidden mt-4 p-3 bg-gold-base/10 border border-gold-base rounded-xl text-center">
+                        <p class="font-handwritten text-3xl text-gold-dark leading-none">Imprinted!</p>
+                        <p class="font-typewriter text-[9px] text-mahogany-light/60 uppercase tracking-widest mt-1">Official Archival Certificate of Citizenship Unlocked</p>
+                    </div>
+                </div>
+
+                <p class="text-sm leading-relaxed text-justify">
+                    Rizal's legacy lies in the triumph of peace over brutality. He demonstrated that the pen is indeed mightier than the sword. Today, his spirit calls us to fight modern battles—ignorance, civic apathy, and systemic corruption—using the eternal weapons of scholarship, honor, and unconditional love for our nation.
+                </p>
+            </div>
+        </div>
+
+        <!-- MODULE IX: REFERENCES (Archive ledger layout) -->
+        <div id="panel-references" class="hidden w-full max-w-4xl bg-parchment-base text-mahogany-dark rounded-3xl border border-gold-base/50 shadow-2xl p-6 md:p-10 relative paper-grain">
+            <div class="flex items-center justify-between border-b border-gold-base/30 pb-4 mb-6">
+                <div>
+                    <span class="font-handwritten text-3xl text-gold-dark">Verifiable Metadata</span>
+                    <h2 class="font-cinzel text-3xl text-mahogany-base font-bold">Archival References</h2>
+                </div>
+                <button onclick="closeActivePanel()" class="w-10 h-10 rounded-full border border-gold-base/30 hover:bg-gold-base/20 transition-all flex items-center justify-center text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <p class="text-sm text-center text-mahogany-light/80 mb-6">
+                These are reputable academic and official references used to verify dates, events, and historical context in this timeline.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
+                <a href="https://www.britannica.com/biography/Jose-Rizal" target="_blank" rel="noopener noreferrer" class="p-4 bg-parchment-dark/50 border border-gold-base/20 rounded-xl hover:bg-gold-base/5 hover:border-gold-base transition-all block text-left group">
+                    <span class="text-xs font-typewriter text-gold-dark uppercase tracking-wider block mb-1">Source I</span>
+                    <h4 class="font-cinzel text-xs font-bold text-mahogany-base group-hover:underline">Encyclopaedia Britannica — José Rizal</h4>
+                    <p class="text-[11px] text-mahogany-light/70 mt-1 leading-normal">Biography, major dates, education, and global influence of Rizal.</p>
+                </a>
+
+                <a href="https://nhcp.gov.ph" target="_blank" rel="noopener noreferrer" class="p-4 bg-parchment-dark/50 border border-gold-base/20 rounded-xl hover:bg-gold-base/5 hover:border-gold-base transition-all block text-left group">
+                    <span class="text-xs font-typewriter text-gold-dark uppercase tracking-wider block mb-1">Source II</span>
+                    <h4 class="font-cinzel text-xs font-bold text-mahogany-base group-hover:underline">National Historical Commission of the Philippines</h4>
+                    <p class="text-[11px] text-mahogany-light/70 mt-1 leading-normal">Official records, monuments, and historical context about Rizal and the Philippine Revolution.</p>
+                </a>
+
+                <a href="https://www.officialgazette.gov.ph" target="_blank" rel="noopener noreferrer" class="p-4 bg-parchment-dark/50 border border-gold-base/20 rounded-xl hover:bg-gold-base/5 hover:border-gold-base transition-all block text-left group">
+                    <span class="text-xs font-typewriter text-gold-dark uppercase tracking-wider block mb-1">Source III</span>
+                    <h4 class="font-cinzel text-xs font-bold text-mahogany-base group-hover:underline">Official Gazette of the Philippines</h4>
+                    <p class="text-[11px] text-mahogany-light/70 mt-1 leading-normal">Republic Act No. 1425 and the national legal basis for studying Rizal’s life and works.</p>
+                </a>
+
+                <a href="https://www.gutenberg.org/ebooks/author/4207" target="_blank" rel="noopener noreferrer" class="p-4 bg-parchment-dark/50 border border-gold-base/20 rounded-xl hover:bg-gold-base/5 hover:border-gold-base transition-all block text-left group">
+                    <span class="text-xs font-typewriter text-gold-dark uppercase tracking-wider block mb-1">Source IV</span>
+                    <h4 class="font-cinzel text-xs font-bold text-mahogany-base group-hover:underline">Project Gutenberg — Rizal Works</h4>
+                    <p class="text-[11px] text-mahogany-light/70 mt-1 leading-normal">Primary texts and accessible editions of Rizal’s writings for direct historical interpretation.</p>
+                </a>
+
+                <a href="https://nlp.gov.ph" target="_blank" rel="noopener noreferrer" class="p-4 bg-parchment-dark/50 border border-gold-base/20 rounded-xl hover:bg-gold-base/5 hover:border-gold-base transition-all block text-left group">
+                    <span class="text-xs font-typewriter text-gold-dark uppercase tracking-wider block mb-1">Source V</span>
+                    <h4 class="font-cinzel text-xs font-bold text-mahogany-base group-hover:underline">National Library of the Philippines</h4>
+                    <p class="text-[11px] text-mahogany-light/70 mt-1 leading-normal">National archival and bibliographic resources supporting Philippine historical research.</p>
+                </a>
+
+                <div class="p-4 bg-parchment-dark/50 border border-gold-base/20 rounded-xl text-left">
+                    <span class="text-xs font-typewriter text-gold-dark uppercase tracking-wider block mb-1">Source VI</span>
+                    <h4 class="font-cinzel text-xs font-bold text-mahogany-base">Dapitan and Calamba Historical Context</h4>
+                    <p class="text-[11px] text-mahogany-light/70 mt-1 leading-normal">Local historical context about his exile, education projects, and family roots in Laguna.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="modal-backdrop" class="fixed inset-0 z-40 hidden bg-black/60 backdrop-blur-sm"></div>
+
+    <!-- FLOATING ACHIEVEMENT NOTIFICATION SYSTEM -->
+    <div id="achievement-toast" class="fixed bottom-6 left-6 z-50 bg-gradient-to-r from-mahogany-base to-mahogany-dark border border-gold-base p-4 rounded-xl shadow-2xl flex items-center gap-4 transition-all duration-500 translate-y-24 opacity-0 pointer-events-none">
+        <div class="w-12 h-12 rounded-full bg-gold-base/10 border border-gold-base/40 flex items-center justify-center text-gold-base text-2xl animate-spin-slow">
+            <i class="fa-solid fa-award"></i>
+        </div>
+        <div>
+            <span class="text-[10px] font-typewriter text-gold-base/60 uppercase tracking-widest block">Achievement Unlocked</span>
+            <span id="achievement-title" class="font-cinzel text-sm text-gold-light font-bold">Unlocking...</span>
+        </div>
+    </div>
+
+    <!-- CORE SCRIPT IMPLEMENTATIONS -->
+    <script>
+        // Core game state
+        const state = {
+            audioEnabled: true,
+            progress: 12,
+            unlockedBadges: {
+                intro: false,
+                biological: false,
+                environmental: false,
+                timeline: false,
+                experiences: false,
+                character: false,
+                pitfalls: false,
+                conclusion: false,
+                references: false
+            },
+            factors: {
+                family: 0,
+                oppression: 0,
+                academic: 0
+            },
+            scaleWeights: {
+                left: [],
+                right: []
+            },
+            censorCleared: 0
+        };
+
+        // Custom template mappings for travel suitcase inspection drawer contents
+        const trunkContentData = {
+            abroad: `
+                <div class="space-y-4 text-left animate-fade-in">
+                    <h3 class="font-cinzel text-md text-gold-dark font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-plane-departure"></i> 1. Transnational Wanderings (Europe Sojourns)
+                    </h3>
+                    <div class="flex flex-col md:flex-row gap-6 items-start mt-2">
+                        <div class="w-full md:w-1/3 flex-shrink-0">
+                            <div class="p-1 border border-gold-base/30 rounded-xl bg-parchment-base">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/9/99/Filipino_Ilustrados_Jose_Rizal_Marcelo_del_Pilar_Mariano_Ponce.jpg" alt="Filipino Ilustrados" class="w-full h-auto rounded-lg filter sepia-[0.3] contrast-[1.05]" onerror="this.onerror=null; this.src='https://placehold.co/440x599/2c1b11/d4b77d?text=Ilustrados';">
+                                <p class="text-[9px] font-typewriter mt-1.5 text-center text-mahogany-light/80 leading-tight">Sojourning in Madrid (1890)</p>
+                            </div>
+                        </div>
+                        <p class="text-sm leading-relaxed text-justify text-mahogany-light">
+                            Departing for Europe in 1882 transformed Rizal from a parochial colonial native into an enlightened cosmopolitan. Studying in Madrid, Paris, and Germany, he mastered science, philosophy, and optical practices. In London, he translated pre-colonial archives, proving pre-conquest Filipinos possessed highly evolved local civilizations.
+                        </p>
+                    </div>
+                </div>
+            `,
+            dapitan: `
+                <div class="space-y-3 text-left animate-fade-in">
+                    <h3 class="font-cinzel text-md text-gold-dark font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-house-user"></i> 2. Constructive Exile in Dapitan (1892-1896)
+                    </h3>
+                    <p class="text-sm leading-relaxed text-justify text-mahogany-light">
+                        Deported to remote Mindanao, Rizal proved that a dedicated individual can build civilization out of wilderness. He bought land, built clean water grids, opened a free school for youth, established high-yield farms, and systematically cataloged rare wildlife specimens (such as *Draco rizali*, a flying lizard).
+                    </p>
+                </div>
+            `,
+            execution: `
+                <div class="space-y-4 text-left animate-fade-in">
+                    <h3 class="font-cinzel text-md text-gold-dark font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-skull-crossbones"></i> 3. Martyrdom at Bagumbayan
+                    </h3>
+                    <div class="flex flex-col md:flex-row gap-6 items-start mt-2">
+                        <div class="w-full md:w-1/2 flex-shrink-0">
+                            <div class="p-1 border border-gold-base/30 rounded-xl bg-parchment-base">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/8/86/Fusilamiento_de_rizal.jpg" alt="Execution" class="w-full h-auto rounded-lg filter sepia-[0.3]" onerror="this.onerror=null; this.src='https://placehold.co/640x477/2c1b11/d4b77d?text=Execution';">
+                                <p class="text-[9px] font-typewriter mt-1.5 text-center text-mahogany-light/80 leading-tight">Historic Firing Squad Capture (Dec 30, 1896)</p>
+                            </div>
+                        </div>
+                        <p class="text-sm leading-relaxed text-justify text-mahogany-light">
+                            In late 1896, local revolution erupted. Though he rejected uncalculated bloodshed, colonial rulers chose him as an intellectual scapegoat. Locked within Fort Santiago, he faced a highly partial military firing squad on December 30, whispering *"Consummatum est"* before collapsing.
+                        </p>
+                    </div>
+                </div>
+            `
+        };
+
+        // Timeline dataset mapping
+        const timelineData = {
+            1861: { title: "Rizal was Born in Calamba", text: "José Protasio Rizal Mercado y Alonso Realonda was born on June 19 in Calamba, Laguna, to Francisco Mercado and Teodora Alonso." },
+            1872: { title: "Ateneo Municipal Entry", text: "José enters Ateneo, pursuing a Bachelor of Arts. He quickly excels, proving to be an academic genius and master draftsman under Jesuit mentors." },
+            1877: { title: "University of Santo Tomas", text: "Enters UST to study Medicine and Philosophy, motivated by his mother's progressing blindness. He experiences systemic discrimination under Dominican professors." },
+            1882: { title: "Secret Departure for Spain", text: "Secretly travels to Spain to complete his medical course and expose himself to progressive European socio-political philosophies." },
+            1887: { title: "Noli Me Tangere Published", text: "Published in Berlin. The social cancer expose causes monumental controversy, sending ripples of shock through Spanish colonial powers." },
+            1891: { title: "El Filibusterismo Published", text: "Published in Ghent, Belgium. A darker, more revolutionary sequel warning about the dangerous outcomes of continuous colonial oppression." },
+            1892: { title: "La Liga & Exile to Dapitan", text: "Founds La Liga Filipina in Manila. Arraigned shortly after, he is swiftly banished to remote Dapitan, Mindanao by the Governor-General." },
+            1896: { title: "Tragic Execution", text: "Accused of leading the Katipunan rebellion, he undergoes a mock military trial and is shot on December 30 at Bagumbayan Field." }
+        };
+
+        // Initialize Workspace & Badge highlights on mount
+        window.onload = function() {
+            updateBadgeUI();
+            updateProgress(0); // Trigger initial checks
+            setupSignaturePad();
+        };
+
+        // Reset workspace helper
+        function resetWorkspace() {
+            state.progress = 12;
+            state.censorCleared = 0;
+            state.factors = { family: 0, oppression: 0, academic: 0 };
+            state.scaleWeights = { left: [], right: [] };
+            for (let b in state.unlockedBadges) {
+                state.unlockedBadges[b] = false;
+            }
+            updateBadgeUI();
+            updateProgress(0);
+            
+            // Close active panels
+            closeActivePanel();
+            playSound('rustle');
+            
+            // Reset sliders & inputs
+            document.getElementById('optical-focus-slider').value = 0;
+            adjustLensFocus(0);
+            document.getElementById('slider-factor-family').value = 0;
+            document.getElementById('slider-factor-oppression').value = 0;
+            document.getElementById('slider-factor-academic').value = 0;
+            updateEnvironmentalFactorDisplay();
+            
+            // Show toast
+            triggerAchievement("Workspace Reset!");
+        }
+
+        // Toggle global audio feedback setting
+        function toggleAudioAtmosphere() {
+            state.audioEnabled = !state.audioEnabled;
+            const btn = document.getElementById('audio-toggle-btn');
+            if (state.audioEnabled) {
+                btn.innerHTML = `<i class="fa-solid fa-volume-high"></i> <span class="hidden lg:inline">Audio Synthesizer On</span>`;
+                playSound('rustle');
+            } else {
+                btn.innerHTML = `<i class="fa-solid fa-volume-xmark"></i> <span class="hidden lg:inline">Audio Synthesizer Off</span>`;
+            }
+        }
+
+        // Achievement Toast Generator
+        function triggerAchievement(title) {
+            if (state.audioEnabled) playSound('chime');
+            
+            const toast = document.getElementById('achievement-toast');
+            const toastText = document.getElementById('achievement-title');
+            toastText.innerText = title;
+            
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        // Progress Calculation Updates
+        function updateProgress(increment = 0) {
+            state.progress = Math.min(100, Math.max(12, state.progress + increment));
+            document.getElementById('explorer-progress-bar').style.width = `${state.progress}%`;
+            document.getElementById('explorer-percentage').innerText = `${state.progress}%`;
+            
+            // Adjust ranking titles based on percentage explored
+            let rank = "Initiated Archivist";
+            if (state.progress > 30 && state.progress <= 60) {
+                rank = "Patriot Associate";
+            } else if (state.progress > 60 && state.progress <= 85) {
+                rank = "Nationalist Historian";
+            } else if (state.progress > 85) {
+                rank = "Sovereign Scholar";
+            }
+            document.getElementById('explorer-rank').innerText = rank;
+        }
+
+        // Highlights locked or unlocked desk objects based on state
+        function updateBadgeUI() {
+            for (let badge in state.unlockedBadges) {
+                const el = document.getElementById(`badge-${badge}`);
+                if (el) {
+                    if (state.unlockedBadges[badge]) {
+                        el.innerText = "Completed";
+                        el.className = "mt-2 text-[9px] px-2 py-0.5 rounded bg-emerald-950/40 text-emerald-300 border border-emerald-600/30";
+                    } else {
+                        el.innerText = "Active";
+                        el.className = "mt-2 text-[9px] px-2 py-0.5 rounded bg-yellow-950/40 text-yellow-300 border border-gold-base/30";
+                    }
+                }
+            }
+        }
+
+        // Modal triggers
+        function openDeskItem(key) {
+            if (state.audioEnabled) playSound('rustle');
+
+            // Hide desk, show popup overlay
+            document.getElementById('desk-dashboard').classList.add('hidden');
+            document.getElementById('modal-backdrop').classList.remove('hidden');
+
+            const panels = ['intro', 'biological', 'environmental', 'timeline', 'experiences', 'character', 'pitfalls', 'conclusion', 'references'];
+            panels.forEach(p => {
+                const panel = document.getElementById(`panel-${p}`);
+                panel.classList.add('hidden');
+                panel.classList.remove('fixed', 'inset-x-0', 'bottom-0', 'top-auto', 'z-50', 'max-h-[92vh]', 'overflow-y-auto', 'rounded-t-3xl', 'md:inset-auto', 'md:top-1/2', 'md:left-1/2', 'md:-translate-x-1/2', 'md:-translate-y-1/2', 'md:rounded-3xl', 'w-full', 'md:w-[min(92vw,64rem)]', 'shadow-2xl');
+            });
+
+            const panel = document.getElementById(`panel-${key}`);
+            panel.classList.remove('hidden');
+            panel.classList.add('fixed', 'inset-x-0', 'bottom-0', 'top-auto', 'z-50', 'max-h-[92vh]', 'overflow-y-auto', 'rounded-t-3xl', 'md:inset-auto', 'md:top-1/2', 'md:left-1/2', 'md:-translate-x-1/2', 'md:-translate-y-1/2', 'md:rounded-3xl', 'w-full', 'md:w-[min(92vw,64rem)]', 'shadow-2xl');
+        }
+
+        function closeActivePanel() {
+            if (state.audioEnabled) playSound('rustle');
+            document.getElementById('desk-dashboard').classList.remove('hidden');
+            document.getElementById('modal-backdrop').classList.add('hidden');
+
+            const panels = ['intro', 'biological', 'environmental', 'timeline', 'experiences', 'character', 'pitfalls', 'conclusion', 'references'];
+            panels.forEach(p => {
+                const panel = document.getElementById(`panel-${p}`);
+                panel.classList.add('hidden');
+                panel.classList.remove('fixed', 'inset-x-0', 'bottom-0', 'top-auto', 'z-50', 'max-h-[92vh]', 'overflow-y-auto', 'rounded-t-3xl', 'md:inset-auto', 'md:top-1/2', 'md:left-1/2', 'md:-translate-x-1/2', 'md:-translate-y-1/2', 'md:rounded-3xl', 'w-full', 'md:w-[min(92vw,64rem)]', 'shadow-2xl');
+            });
+            updateBadgeUI();
+        }
+
+        // MODULE I: Wax Seal Game Function
+        function crackWaxSeal() {
+            if (state.audioEnabled) {
+                playSound('seal');
+                setTimeout(() => playSound('rustle'), 200);
+            }
+            
+            document.getElementById('wax-seal-container').classList.add('hidden');
+            document.getElementById('intro-revealed-content').classList.remove('hidden');
+            
+            if (!state.unlockedBadges.intro) {
+                state.unlockedBadges.intro = true;
+                updateProgress(11);
+                triggerAchievement("Prologue Seal Broken!");
+            }
+        }
+
+        // MODULE II: Biological focus lens adjustment
+        function adjustLensFocus(val) {
+            const eye = document.getElementById('ophthalmic-eye');
+            const percentLabel = document.getElementById('focus-percentage');
+            
+            // Blur goes down as value reaches 50-60
+            const idealTarget = 50;
+            const diff = Math.abs(val - idealTarget);
+            const blurVal = Math.max(0, (diff / 5) - 1);
+            
+            eye.style.filter = `blur(${blurVal}px)`;
+            
+            if (diff < 5) {
+                percentLabel.innerText = "LENS FOCUS OPTIMAL (100%) - Cataracts Healed!";
+                percentLabel.className = "text-xs font-typewriter text-emerald-600 mt-2 block font-bold";
+                
+                if (!state.unlockedBadges.biological) {
+                    state.unlockedBadges.biological = true;
+                    updateProgress(11);
+                    triggerAchievement("Ophthalmology Mastery!");
+                }
+            } else {
+                percentLabel.innerText = `LENS MISALIGNED (${Math.max(0, 100 - Math.round(diff * 2))}%)`;
+                percentLabel.className = "text-xs font-typewriter text-gold-dark mt-2 block font-bold";
+            }
+        }
+
+        // MODULE III: Environmental catalyst factors calculation
+        function adjustEnvironmentalFactor(factor, val) {
+            state.factors[factor] = parseInt(val);
+            if (state.audioEnabled) playSound('quill');
+            updateEnvironmentalFactorDisplay();
+        }
+
+        function updateEnvironmentalFactorDisplay() {
+            document.getElementById('label-factor-family').innerText = `${state.factors.family}%`;
+            document.getElementById('label-factor-oppression').innerText = `${state.factors.oppression}%`;
+            document.getElementById('label-factor-academic').innerText = `${state.factors.academic}%`;
+            
+            // Average intensity
+            const sum = state.factors.family + state.factors.oppression + state.factors.academic;
+            const avg = Math.round(sum / 3);
+            
+            document.getElementById('nationalism-level').innerText = `${avg}%`;
+            
+            if (avg >= 95 && !state.unlockedBadges.environmental) {
+                state.unlockedBadges.environmental = true;
+                updateProgress(11);
+                triggerAchievement("Nationalist Fire Forged!");
+            }
+        }
+
+        // MODULE IV: Timeline Astrolabe Navigate years
+        function setTimelineYear(year) {
+            if (state.audioEnabled) playSound('rustle');
+            
+            // Clear prior nodes styling
+            const nodes = [1861, 1872, 1877, 1882, 1887, 1891, 1892, 1896];
+            nodes.forEach(n => {
+                const node = document.getElementById(`timeline-node-${n}`);
+                node.className = "px-3.5 py-1.5 rounded-full border border-gold-base/30 text-xs font-cinzel transition-all";
+            });
+            
+            // Highlight selected node
+            const activeNode = document.getElementById(`timeline-node-${year}`);
+            activeNode.className = "px-3.5 py-1.5 rounded-full border border-gold-base text-xs font-cinzel font-bold bg-gold-base/20 transition-all";
+            
+            // Inject content
+            const content = document.getElementById('timeline-card-content');
+            content.style.opacity = '0';
+            setTimeout(() => {
+                content.innerHTML = `
+                    <span class="font-cinzel text-3xl font-bold text-gold-dark mb-1">${year}</span>
+                    <h3 class="font-cinzel text-lg font-bold text-mahogany-base mb-3">${timelineData[year].title}</h3>
+                    <p class="text-md leading-relaxed text-mahogany-light max-w-2xl mx-auto">${timelineData[year].text}</p>
+                `;
+                content.style.opacity = '1';
+            }, 150);
+
+            if (!state.unlockedBadges.timeline) {
+                state.unlockedBadges.timeline = true;
+                updateProgress(11);
+                triggerAchievement("Astrolabe Map Conquered!");
+            }
+        }
+
+        // MODULE V: Travel trunk drawer selection
+        function openTrunkItem(drawer) {
+            if (state.audioEnabled) playSound('rustle');
+            
+            // Update selected button visuals
+            const buttons = ['abroad', 'dapitan', 'execution'];
+            buttons.forEach(b => {
+                const btn = document.getElementById(`trunk-btn-${b}`);
+                btn.className = "p-6 rounded-2xl bg-parchment-dark/40 border border-gold-base/30 hover:border-gold-base text-center transition-all duration-300 flex flex-col justify-between items-center group";
+            });
+            
+            const activeBtn = document.getElementById(`trunk-btn-${drawer}`);
+            activeBtn.className = "p-6 rounded-2xl bg-gold-base/15 border-2 border-gold-base text-center transition-all duration-300 flex flex-col justify-between items-center group";
+            
+            // Load and reveal panel info
+            const panel = document.getElementById('trunk-inspection-panel');
+            panel.style.opacity = '0';
+            setTimeout(() => {
+                panel.innerHTML = trunkContentData[drawer];
+                panel.style.opacity = '1';
+                requestAnimationFrame(() => {
+                    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            }, 150);
+
+            if (!state.unlockedBadges.experiences) {
+                state.unlockedBadges.experiences = true;
+                updateProgress(11);
+                triggerAchievement("Suitcase Artifacts Inspected!");
+            }
+        }
+
+        // MODULE VI: Scales of Character Balancing
+        function toggleScaleWeight(side, weightKey) {
+            if (state.audioEnabled) playSound('creak');
+            
+            const list = state.scaleWeights[side];
+            const idx = list.indexOf(weightKey);
+            
+            const btn = document.getElementById(`weight-${weightKey}`);
+            const icon = btn.querySelector('i');
+            
+            if (idx === -1) {
+                // Add weight
+                list.push(weightKey);
+                icon.className = "fa-solid fa-check text-emerald-600";
+                btn.classList.add('bg-gold-base/10');
+            } else {
+                // Remove weight
+                list.splice(idx, 1);
+                icon.className = "fa-solid fa-plus text-mahogany-base";
+                btn.classList.remove('bg-gold-base/10');
+            }
+
+            updateScaleVisuals();
+        }
+
+        function updateScaleVisuals() {
+            const leftCount = state.scaleWeights.left.length;
+            const rightCount = state.scaleWeights.right.length;
+            
+            document.getElementById('left-pan-count').innerText = `${leftCount} Virtues`;
+            document.getElementById('right-pan-count').innerText = `${rightCount} Limits`;
+            
+            const diff = leftCount - rightCount;
+            let angle = 0;
+            let leftPanOffset = 0;
+            let rightPanOffset = 0;
+            
+            if (diff > 0) {
+                angle = 12; // tilt left
+                leftPanOffset = 18;
+                rightPanOffset = -18;
+            } else if (diff < 0) {
+                angle = -12; // tilt right
+                leftPanOffset = -18;
+                rightPanOffset = 18;
+            }
+            
+            document.getElementById('scale-beam').style.transform = `rotate(${angle}deg)`;
+            document.getElementById('scale-pan-left').style.transform = `translateY(${leftPanOffset}px)`;
+            document.getElementById('scale-pan-right').style.transform = `translateY(${rightPanOffset}px)`;
+
+            if (leftCount > 0 && rightCount > 0 && !state.unlockedBadges.character) {
+                state.unlockedBadges.character = true;
+                updateProgress(11);
+                triggerAchievement("Soul Scale Aligned!");
+            }
+        }
+
+        // MODULE VII: Eraser for Banned Documents
+        function eraseCensor(element) {
+            if (state.audioEnabled) playSound('seal');
+            element.classList.add('opacity-0', 'pointer-events-none');
+            
+            state.censorCleared++;
+            if (state.censorCleared >= 2 && !state.unlockedBadges.pitfalls) {
+                state.unlockedBadges.pitfalls = true;
+                updateProgress(11);
+                triggerAchievement("Manuscripts Rescued!");
+            }
+        }
+
+        document.getElementById('modal-backdrop')?.addEventListener('click', closeActivePanel);
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') closeActivePanel();
+        });
+
+        // MODULE VIII: Signature and final Quill drawing Canvas pad
+        let canvas, ctx, isDrawing = false;
+        
+        function setupSignaturePad() {
+            canvas = document.getElementById('signature-pad');
+            if (!canvas) return;
+            ctx = canvas.getContext('2d');
+            
+            ctx.strokeStyle = '#2b140a';
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            
+            // Mouse bindings
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseleave', stopDrawing);
+            
+            // Touch bindings for mobile support
+            canvas.addEventListener('touchstart', (e) => {
+                const t = e.touches[0];
+                startDrawing({ clientX: t.clientX, clientY: t.clientY });
+                e.preventDefault();
+            });
+            canvas.addEventListener('touchmove', (e) => {
+                const t = e.touches[0];
+                draw({ clientX: t.clientX, clientY: t.clientY });
+                e.preventDefault();
+            });
+        }
+
+        function getMousePos(e) {
+            const rect = canvas.getBoundingClientRect();
+            // Accounts for physical vs logical size
+            return {
+                x: (e.clientX - rect.left) * (canvas.width / rect.width),
+                y: (e.clientY - rect.top) * (canvas.height / rect.height)
+            };
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            const pos = getMousePos(e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const pos = getMousePos(e);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+            if (state.audioEnabled && Math.random() < 0.2) playSound('quill');
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+        }
+
+        function clearSignature() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            document.getElementById('stamp-indicator').classList.add('hidden');
+        }
+
+        function saveAndStampSignature() {
+            if (state.audioEnabled) playSound('chime');
+            document.getElementById('stamp-indicator').classList.remove('hidden');
+            
+            if (!state.unlockedBadges.conclusion) {
+                state.unlockedBadges.conclusion = true;
+                // Add the absolute remainder to guarantee 100% exploration
+                state.unlockedBadges.references = true; 
+                updateProgress(100 - state.progress);
+                triggerAchievement("Scholar's Oath Certified!");
+            }
+        }
+    </script>
+</body>
+</html>
